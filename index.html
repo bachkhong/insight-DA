@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DA Mentor — IPPO Framework</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#ffffff;--bg2:#f5f4f0;--bg3:#efefeb;
+  --text:#1a1a18;--text2:#5f5e5a;--text3:#9c9a92;
+  --border:rgba(0,0,0,0.12);--border2:rgba(0,0,0,0.2);
+  --info-bg:#e6f1fb;--info-text:#0c447c;
+  --success-bg:#eaf3de;--success-text:#27500a;
+  --warn-bg:#faeeda;--warn-text:#633806;
+  --purple-bg:#eeedfe;--purple-text:#3c3489;
+  --radius:8px;--radius-lg:12px;
+}
+@media(prefers-color-scheme:dark){:root{
+  --bg:#1e1e1b;--bg2:#2a2a26;--bg3:#242420;
+  --text:#e8e6de;--text2:#a8a69e;--text3:#6a6860;
+  --border:rgba(255,255,255,0.1);--border2:rgba(255,255,255,0.18);
+  --info-bg:#0c2d50;--info-text:#85b7eb;
+  --success-bg:#162808;--success-text:#97c459;
+  --warn-bg:#2a1a06;--warn-text:#fac775;
+  --purple-bg:#1e1b40;--purple-text:#afa9ec;
+}}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--text);background:var(--bg3);font-size:15px;line-height:1.6}
+.site-wrap{max-width:900px;margin:0 auto;padding:0 0 4rem}
+.hero{padding:2.5rem 2rem 2rem;background:var(--bg);border-bottom:0.5px solid var(--border);margin-bottom:0}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:4px 12px;border-radius:20px;background:var(--info-bg);color:var(--info-text);margin-bottom:1rem}
+.hero h1{font-size:26px;font-weight:500;line-height:1.3;margin-bottom:.5rem}
+.hero p{font-size:14px;color:var(--text2);max-width:560px;line-height:1.6}
+.input-section{padding:2rem;background:var(--bg);border-bottom:0.5px solid var(--border)}
+.section-label{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-bottom:.75rem}
+.input-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.input-row textarea,.full-area{width:100%;padding:10px 12px;font-size:13px;border:0.5px solid var(--border2);border-radius:var(--radius);background:var(--bg);color:var(--text);resize:vertical;font-family:inherit}
+.input-row textarea{min-height:80px}
+.full-area{min-height:70px;margin-bottom:12px}
+.field-label{font-size:12px;color:var(--text2);margin-bottom:6px}
+.btn-generate{display:flex;align-items:center;gap:8px;padding:10px 24px;font-size:14px;font-weight:500;background:var(--text);color:var(--bg);border:none;border-radius:var(--radius);cursor:pointer;transition:opacity .15s}
+.btn-generate:hover{opacity:.85}
+.output{padding:2rem}
+.ippo-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:2rem}
+.ippo-card{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem}
+.ippo-tag{display:inline-block;font-size:11px;font-weight:500;padding:3px 10px;border-radius:12px;margin-bottom:.75rem}
+.tag-i{background:var(--info-bg);color:var(--info-text)}
+.tag-p{background:var(--purple-bg);color:var(--purple-text)}
+.tag-o{background:var(--success-bg);color:var(--success-text)}
+.tag-oc{background:var(--warn-bg);color:var(--warn-text)}
+.ippo-card h3{font-size:14px;font-weight:500;margin-bottom:.5rem}
+.ippo-card ul{list-style:none;padding:0}
+.ippo-card ul li{font-size:13px;color:var(--text2);padding:3px 0;display:flex;align-items:flex-start;gap:6px;line-height:1.5}
+.ippo-card ul li::before{content:"·";color:var(--text3);flex-shrink:0;margin-top:1px}
+.section-block{margin-bottom:2rem}
+.section-block h2{font-size:17px;font-weight:500;margin-bottom:1rem;display:flex;align-items:center;gap:8px;color:var(--text)}
+.section-block h2 i{font-size:18px;color:var(--text2)}
+.kpi-tree{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem}
+.kpi-root{display:flex;justify-content:center;margin-bottom:1.5rem}
+.kpi-root-box{background:var(--info-bg);color:var(--info-text);border:0.5px solid #85B7EB;border-radius:var(--radius);padding:.6rem 1.5rem;font-size:14px;font-weight:500;text-align:center}
+.kpi-children{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kpi-child-box{background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius);padding:.6rem .75rem;font-size:12px;text-align:center}
+.kpi-child-box strong{display:block;font-size:13px;font-weight:500;margin-bottom:2px;color:var(--text)}
+.kpi-child-box span{color:var(--text2);font-size:11px}
+.kpi-leaves{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.kpi-leaf{background:var(--bg3);border-radius:var(--radius);padding:.4rem .6rem;font-size:11px;color:var(--text2);text-align:center}
+.q-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.q-card{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem}
+.q-card h3{font-size:13px;font-weight:500;margin-bottom:.75rem;color:var(--text2)}
+.q-card ol{padding-left:1.2rem}
+.q-card ol li{font-size:13px;color:var(--text);padding:4px 0;line-height:1.5}
+.dash-pages{display:flex;flex-direction:column;gap:10px}
+.dash-page{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
+.dash-page-header{padding:.9rem 1.25rem;display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
+.dash-page-header:hover{background:var(--bg2)}
+.dash-page-num{width:24px;height:24px;border-radius:50%;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0;color:var(--text)}
+.dash-page-header h3{font-size:14px;font-weight:500;flex:1;color:var(--text)}
+.dash-page-header i.chevron{font-size:16px;color:var(--text3);transition:transform .2s}
+.dash-page-body{padding:0 1.25rem 1.25rem;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.dash-mini{background:var(--bg2);border-radius:var(--radius);padding:.75rem}
+.dash-mini-label{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-bottom:.4rem}
+.dash-mini ul{list-style:none;padding:0}
+.dash-mini ul li{font-size:12px;color:var(--text2);padding:2px 0;line-height:1.4}
+.dash-mini p{font-size:12px;color:var(--text2);line-height:1.5}
+.chart-pill{display:inline-block;font-size:11px;background:var(--bg3);border-radius:4px;padding:2px 7px;margin:2px 2px 0 0;color:var(--text2)}
+.workflow-steps{display:flex;flex-direction:column;gap:0}
+.wf-step{display:flex;gap:12px;align-items:flex-start}
+.wf-line{display:flex;flex-direction:column;align-items:center}
+.wf-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0}
+.wf-connector{width:1.5px;flex:1;min-height:20px;background:var(--border2)}
+.wf-content{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:.9rem 1.1rem;margin-bottom:10px;flex:1}
+.wf-content h4{font-size:13px;font-weight:500;margin-bottom:.25rem;color:var(--text)}
+.wf-content p{font-size:12px;color:var(--text2);line-height:1.5}
+.insight-fw{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem}
+.insight-chain{display:flex;flex-direction:column;gap:6px}
+.insight-step{display:flex;align-items:flex-start;gap:10px;padding:.7rem 1rem;border-radius:var(--radius);background:var(--bg2)}
+.insight-step-label{font-size:11px;font-weight:500;color:var(--text3);min-width:130px;flex-shrink:0}
+.insight-step-text{font-size:13px;color:var(--text);line-height:1.5}
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.case-card{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem}
+.case-badge{font-size:11px;font-weight:500;padding:3px 10px;border-radius:12px;background:var(--purple-bg);color:var(--purple-text);display:inline-block;margin-bottom:.75rem}
+.case-card h3{font-size:15px;font-weight:500;margin-bottom:.75rem;color:var(--text)}
+.case-section{margin-bottom:.75rem}
+.case-section-label{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);margin-bottom:.3rem}
+.case-section p{font-size:13px;color:var(--text2);line-height:1.5}
+.insight-box{background:var(--warn-bg);border-radius:var(--radius);padding:.75rem 1rem;border-left:3px solid #EF9F27}
+.insight-box p{font-size:13px;color:var(--warn-text);line-height:1.5}
+.action-box{background:var(--success-bg);border-radius:var(--radius);padding:.75rem 1rem;border-left:3px solid #97C459}
+.action-box p{font-size:13px;color:var(--success-text);line-height:1.5}
+.divider{height:0.5px;background:var(--border);margin:2rem 0}
+#output-wrap{display:none}
+#output-wrap.visible{display:block}
+.empty-state{text-align:center;padding:3rem 2rem;color:var(--text3)}
+.empty-state i{font-size:40px;display:block;margin-bottom:1rem}
+.empty-state p{font-size:14px}
+.wf-dot-1{background:#E6F1FB;color:#0C447C}
+.wf-dot-2{background:#EEEDFE;color:#3C3489}
+.wf-dot-3{background:#FAEEDA;color:#633806}
+.wf-dot-4{background:#FAECE7;color:#712B13}
+.wf-dot-5{background:#EAF3DE;color:#27500A}
+.wf-dot-6{background:#E1F5EE;color:#085041}
+@media(max-width:600px){
+  .ippo-grid,.q-grid,.case-grid,.kpi-children,.kpi-leaves,.input-row{grid-template-columns:1fr}
+  .dash-page-body{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="site-wrap">
+  <div class="hero">
+    <div class="hero-badge"><i class="ti ti-chart-bar"></i> DA Mentor Platform</div>
+    <h1>Phân tích dữ liệu theo framework IPPO</h1>
+    <p>Nhập mô tả project và dữ liệu của bạn — hệ thống sẽ tự động tạo hướng dẫn phân tích, KPI tree, cấu trúc dashboard và insight framework.</p>
+  </div>
+
+  <div class="input-section">
+    <div class="section-label">Nhập thông tin project</div>
+    <div class="input-row">
+      <div>
+        <div class="field-label">Mô tả business / project</div>
+        <textarea id="inp-biz" placeholder="VD: Website bán hàng thời trang online, muốn phân tích doanh thu và hành vi khách hàng..."></textarea>
+      </div>
+      <div>
+        <div class="field-label">Bảng dữ liệu (tên bảng + cột chính)</div>
+        <textarea id="inp-tables" placeholder="VD: orders (order_id, user_id, amount, status, date)&#10;users (user_id, age, gender, city)&#10;products (product_id, name, category, price)"></textarea>
+      </div>
+    </div>
+    <div class="field-label">Mục tiêu phân tích (tuỳ chọn)</div>
+    <textarea class="full-area" id="inp-goal" placeholder="VD: Tìm hiểu vì sao doanh thu tháng 10 giảm 20% so với tháng 9..."></textarea>
+    <button class="btn-generate" onclick="generate()"><i class="ti ti-wand"></i> Tạo hướng dẫn phân tích</button>
+  </div>
+
+  <div class="output" id="output-wrap">
+    <div class="divider"></div>
+    <div class="section-block">
+      <h2><i class="ti ti-layout-grid"></i> 1. Mapping dataset theo IPPO</h2>
+      <div class="ippo-grid" id="ippo-grid"></div>
+    </div>
+    <div class="section-block">
+      <h2><i class="ti ti-sitemap"></i> 2. KPI tree</h2>
+      <div class="kpi-tree" id="kpi-tree"></div>
+    </div>
+    <div class="section-block">
+      <h2><i class="ti ti-help-circle"></i> 3. Business &amp; analysis questions</h2>
+      <div class="q-grid" id="q-grid"></div>
+    </div>
+    <div class="section-block">
+      <h2><i class="ti ti-layout-dashboard"></i> 4. Cấu trúc dashboard</h2>
+      <div class="dash-pages" id="dash-pages"></div>
+    </div>
+    <div class="section-block">
+      <h2><i class="ti ti-git-branch"></i> 5. Analysis workflow</h2>
+      <div id="workflow"></div>
+    </div>
+    <div class="section-block">
+      <h2><i class="ti ti-bulb"></i> 6. Framework viết insight</h2>
+      <div class="insight-fw" id="insight-fw"></div>
+    </div>
+    <div class="section-block">
+      <h2><i class="ti ti-school"></i> 7. Mini case studies</h2>
+      <div class="case-grid" id="case-grid"></div>
+    </div>
+  </div>
+
+  <div class="output" id="empty-state-wrap">
+    <div class="divider"></div>
+    <div class="empty-state">
+      <i class="ti ti-chart-dots"></i>
+      <p>Nhập thông tin project và nhấn "Tạo hướng dẫn phân tích" để bắt đầu.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+function parseInput(biz,tables,goal){
+  const bizLower=(biz+' '+goal).toLowerCase();
+  const isEcom=/bán hàng|thương mại|order|doanh thu|shop|store|ecom/i.test(bizLower);
+  const isMarketing=/marketing|ads|campaign|quảng cáo|traffic|click/i.test(bizLower);
+  const isSaaS=/saas|app|user|retention|churn|subscription/i.test(bizLower);
+  const isFinance=/tài chính|ngân hàng|khoản vay|giao dịch|finance|bank/i.test(bizLower);
+  let domain=isEcom?'ecom':isMarketing?'marketing':isSaaS?'saas':isFinance?'finance':'ecom';
+  return{domain,biz,goal};
+}
+function buildIPPO(ctx){
+  const maps={
+    ecom:{input:['Đơn hàng (orders)','Thông tin khách hàng (users)','Danh mục sản phẩm (products)','Log traffic / sessions'],process:['Xử lý đơn hàng','Tính toán doanh thu','Phân tích hành vi mua hàng','Lọc / join dữ liệu SQL/Python'],output:['Dashboard doanh thu','Báo cáo sản phẩm bán chạy','Phân khúc khách hàng (RFM)','Funnel chuyển đổi'],outcome:['Tăng doanh thu','Giảm tỉ lệ bỏ giỏ hàng','Cải thiện retention','Ra quyết định marketing']},
+    marketing:{input:['Campaign data','Click / impression logs','Conversion events','Budget tracking'],process:['Tính CTR, CPC, ROAS','Attribution modeling','A/B test analysis','Cohort analysis'],output:['Dashboard campaign','Báo cáo ROI theo kênh','Phân tích audience','Heatmap landing page'],outcome:['Tối ưu ngân sách quảng cáo','Tăng conversion rate','Giảm CAC','Cải thiện ROAS']},
+    saas:{input:['User events','Subscription data','Feature usage logs','Support tickets'],process:['Tính MRR/ARR','Cohort retention analysis','Churn prediction','Feature adoption tracking'],output:['Dashboard product metrics','Retention curve','Churn report','User journey map'],outcome:['Giảm churn rate','Tăng LTV','Cải thiện activation','Tối ưu pricing']},
+    finance:{input:['Giao dịch (transactions)','Thông tin tài khoản','Sản phẩm tài chính','Credit score data'],process:['Tính tổng giao dịch','Phân tích rủi ro','Segmentation khách hàng','Phát hiện bất thường'],output:['Dashboard giao dịch','Báo cáo rủi ro','Phân khúc khách hàng','Alert bất thường'],outcome:['Giảm nợ xấu','Tăng cross-sell','Phát hiện gian lận','Cải thiện tín dụng']}
+  };
+  return maps[ctx.domain]||maps.ecom;
+}
+function buildKPI(ctx){
+  const kpis={
+    ecom:{root:'Doanh thu (Revenue)',children:[{name:'Số đơn hàng',sub:'Orders count',leaves:['Đơn mới','Đơn hoàn','Tỉ lệ thành công']},{name:'Giá trị đơn TB',sub:'AOV',leaves:['AOV theo kênh','AOV theo danh mục','Biến động AOV']},{name:'Tỉ lệ chuyển đổi',sub:'CVR',leaves:['Visit→Cart','Cart→Checkout','Checkout→Paid']}]},
+    marketing:{root:'ROI / ROAS',children:[{name:'CTR',sub:'Click-through rate',leaves:['CTR theo kênh','CTR theo audience','CTR theo creative']},{name:'CPC / CPM',sub:'Chi phí quảng cáo',leaves:['CPC theo chiến dịch','CPM theo platform','Budget vs actual']},{name:'Conversion Rate',sub:'CVR',leaves:['CVR theo landing','CVR theo thiết bị','CVR theo thời gian']}]},
+    saas:{root:'MRR / ARR',children:[{name:'Retention Rate',sub:'Giữ chân user',leaves:['D7 retention','D30 retention','Churn rate']},{name:'Activation Rate',sub:'User kích hoạt',leaves:['Time to value','Onboarding complete','Feature adoption']},{name:'LTV / CAC',sub:'Giá trị & chi phí',leaves:['LTV theo plan','CAC theo kênh','LTV:CAC ratio']}]},
+    finance:{root:'Tổng giao dịch',children:[{name:'Số lượng GD',sub:'Transaction count',leaves:['GD theo loại','GD theo kênh','GD theo giờ']},{name:'Giá trị TB',sub:'Avg transaction',leaves:['Theo sản phẩm','Theo segment','Theo khu vực']},{name:'Tỉ lệ rủi ro',sub:'Risk rate',leaves:['Nợ quá hạn','Gian lận','Từ chối GD']}]}
+  };
+  return kpis[ctx.domain]||kpis.ecom;
+}
+function buildQuestions(ctx){
+  const qs={
+    ecom:{biz:['Doanh thu tháng này tăng hay giảm so với tháng trước?','Sản phẩm nào đang bán chạy nhất?','Khách hàng nào có giá trị cao nhất?','Kênh nào mang lại nhiều đơn hàng nhất?'],analysis:['CVR của từng bước trong funnel là bao nhiêu?','Phân phối AOV theo danh mục sản phẩm?','Tỉ lệ khách hàng quay lại mua (repeat purchase)?','Thời điểm nào trong ngày/tuần có nhiều đơn nhất?']},
+    marketing:{biz:['Chiến dịch nào đang hoạt động hiệu quả nhất?','Chi phí để có 1 khách hàng mới là bao nhiêu?','Kênh nào có ROAS cao nhất?','Ngân sách có đang phân bổ đúng chỗ không?'],analysis:['CTR theo creative/ad format là bao nhiêu?','CVR của từng landing page như thế nào?','Audience nào có CPA thấp nhất?','Tỉ lệ view-through vs click-through conversion?']},
+    saas:{biz:['MRR tháng này tăng hay giảm?','Bao nhiêu % user rời bỏ trong 30 ngày đầu?','Feature nào được dùng nhiều nhất?','Plan nào có LTV cao nhất?'],analysis:['Retention curve trông như thế nào sau D7, D30, D90?','User từ kênh nào có retention cao hơn?','Thời gian trung bình để user đạt "aha moment"?','Phân phối churn theo plan/segment?']},
+    finance:{biz:['Tổng giao dịch tháng này so với kỳ trước?','Tỉ lệ nợ xấu đang ở mức nào?','Sản phẩm tài chính nào được dùng nhiều nhất?','Khách hàng nào có rủi ro cao?'],analysis:['Phân phối giá trị giao dịch theo khung giờ?','Tỉ lệ gian lận theo loại giao dịch?','Segment nào có CLV cao nhất?','Correlation giữa credit score và churn?']}
+  };
+  return qs[ctx.domain]||qs.ecom;
+}
+function buildDashPages(){
+  return[
+    {num:'01',name:'Overview',goal:'Bức tranh tổng thể — health check nhanh toàn bộ business',kpis:['KPI chính (Revenue/MRR/Tổng GD)','So sánh kỳ trước (MoM, YoY)','Trending line 30-90 ngày'],charts:['KPI scorecard (4 metric cards)','Line chart xu hướng','Bar chart theo tháng'],questions:['Business đang tăng hay giảm?','KPI nào đang dưới target?','Có bất thường nào không?']},
+    {num:'02',name:'Funnel / Process',goal:'Tìm bottleneck — bước nào đang bị rò rỉ nhiều nhất',kpis:['CVR từng bước','Drop-off rate','Time to convert'],charts:['Funnel chart','Sankey diagram','Step-by-step bar'],questions:['Bước nào mất nhiều user nhất?','CVR của từng step là bao nhiêu?','So sánh funnel theo segment?']},
+    {num:'03',name:'Product analysis',goal:'Hiểu sản phẩm/feature nào đang drive value',kpis:['Revenue/Usage by product','Growth rate theo sản phẩm','Margin / profitability'],charts:['Treemap danh mục','Bar chart top sản phẩm','Scatter plot volume vs margin'],questions:['Sản phẩm nào tạo ra nhiều doanh thu nhất?','Sản phẩm nào tăng trưởng nhanh?','Sản phẩm nào đang xuống dốc?']},
+    {num:'04',name:'Customer / Traffic',goal:'Phân tích hành vi và giá trị của từng nhóm khách hàng',kpis:['RFM segments','Retention / Churn rate','LTV theo segment'],charts:['Cohort heatmap','RFM scatter','Geographic map','Acquisition channel bar'],questions:['Ai là khách hàng giá trị cao?','Khách hàng đến từ đâu?','Nhóm nào đang churn nhiều nhất?']},
+    {num:'05',name:'Insight & Recommendation',goal:'Tổng hợp findings và đề xuất action cụ thể',kpis:['Key findings summary','Impact estimation','Priority matrix'],charts:['Text + highlight card','Action priority matrix','Before/After forecast'],questions:['Root cause của vấn đề là gì?','Action nào có ROI cao nhất?','Khi nào nên implement?']}
+  ];
+}
+function buildWorkflow(){
+  return[
+    {step:1,label:'Overview',color:'wf-dot-1',desc:'Nhìn tổng thể — KPI đang ở đâu? Tăng hay giảm? Có anomaly nào không? Dùng: KPI cards + line trend.'},
+    {step:2,label:'Breakdown',color:'wf-dot-2',desc:'Slice theo dimension: thời gian / kênh / khu vực / sản phẩm / segment. Câu hỏi: "Phần nào đang kéo KPI xuống?"'},
+    {step:3,label:'Funnel analysis',color:'wf-dot-3',desc:'Vẽ funnel từ đầu đến cuối. Tính CVR từng bước. Tìm bước có drop-off cao nhất.'},
+    {step:4,label:'Root cause',color:'wf-dot-4',desc:'Drill down vào bước bottleneck. Hỏi "Why?" 3-5 lần. Dùng correlation, cohort, so sánh A/B.'},
+    {step:5,label:'Viết insight',color:'wf-dot-5',desc:'Áp dụng framework 5 bước: What happened → Where → Why → Impact → Action.'},
+    {step:6,label:'Recommendation',color:'wf-dot-6',desc:'Đề xuất cụ thể, đo lường được, có timeline. Ưu tiên theo impact vs effort matrix.'}
+  ];
+}
+function buildInsightFW(ctx){
+  const ex={
+    ecom:{what:'Doanh thu tuần 3 tháng 10 giảm 18% so với tuần trước',where:'Tập trung ở danh mục "Áo thun" tại khu vực Hà Nội',why:'CVR giảm từ 3.2% xuống 1.8% do landing page load chậm sau update',impact:'Mất ~120 triệu doanh thu, ~450 đơn hàng không thành công',action:'Fix performance landing page, A/B test lại UX flow, retarget cart abandonment'},
+    marketing:{what:'ROAS chiến dịch Facebook Ads giảm từ 4.2x xuống 2.1x trong 2 tuần',where:'Nhóm audience 25-34 tuổi, thiết bị mobile',why:'Creative cũ bị ad fatigue, frequency > 8 lần/người',impact:'Lãng phí ~50 triệu ngân sách, CPA tăng gấp đôi',action:'Refresh creative, giảm frequency cap, test audience mới lookalike'},
+    saas:{what:'D30 retention giảm từ 38% xuống 22% trong cohort tháng 9',where:'User từ kênh Paid Ads, plan Free tier',why:'Onboarding step 3 quá phức tạp, 62% user thoát ở đây',impact:'Mất ~200 potential paid user, MRR bị thiếu hụt ~40 triệu/tháng',action:'Simplify onboarding, thêm guided walkthrough, tạm dừng Paid Ads targeting sai persona'},
+    finance:{what:'Tỉ lệ giao dịch thất bại tăng 15% trong tuần 2 tháng 11',where:'Giao dịch qua cổng Napas vào khung 12h-13h',why:'Hệ thống Napas bị quá tải giờ cao điểm, timeout sau 8 giây',impact:'~3,200 giao dịch thất bại, ước tính 2.1 tỉ đồng không được xử lý',action:'Thêm cổng dự phòng, implement retry logic, alert real-time khi failure rate > 5%'}
+  };
+  return ex[ctx.domain]||ex.ecom;
+}
+function buildCaseStudies(ctx){
+  return[
+    {badge:'Case 1 — E-commerce',title:'Doanh thu giảm đột ngột tháng 10',scenario:'Revenue tháng 10 giảm 22% vs tháng 9. Manager hỏi: "Chuyện gì đang xảy ra?"',thinking:'1. Overview: Revenue tổng giảm → 2. Breakdown theo danh mục: Áo thun -40%, phần còn lại bình thường → 3. Funnel: CVR tại bước checkout giảm mạnh → 4. Root cause: Lỗi payment gateway với Visa card → 5. Quantify: 180 đơn thất bại × AOV 650k = 117 triệu',insight:'Lỗi payment gateway Visa tại bước checkout làm mất 117 triệu doanh thu trong 2 tuần, tập trung ở danh mục Áo thun (chiếm 70% user dùng Visa).',action:'Fix lỗi gateway ngay, retarget 180 user bỏ giỏ hàng, thêm phương thức thanh toán dự phòng.'},
+    {badge:'Case 2 — SaaS / App',title:'User đăng ký nhiều nhưng churn nhanh',scenario:'Sign-up tăng 30% nhưng MRR không tăng. CFO lo ngại về CAC:LTV ratio.',thinking:'1. Overview: New users ↑ nhưng Active users flat → 2. Cohort: D30 retention cohort tháng 9 chỉ đạt 18% (benchmark: 35%) → 3. Funnel onboarding: 62% user không hoàn thành setup → 4. Root cause: Bước "connect data source" quá phức tạp, median time 45 phút → 5. Segment: User từ Paid Ads có retention thấp hơn Organic 3x',insight:'D30 retention thấp bất thường (18% vs target 35%) do onboarding friction tại bước "connect data source". User từ Paid Ads bị over-targeted sai persona.',action:'Simplify onboarding step 3, thêm guided walkthrough, tạm dừng Paid Ads targeting, tập trung organic/referral.'}
+  ];
+}
+function generate(){
+  const biz=document.getElementById('inp-biz').value.trim();
+  const tables=document.getElementById('inp-tables').value.trim();
+  const goal=document.getElementById('inp-goal').value.trim();
+  if(!biz&&!tables){alert('Vui lòng nhập ít nhất mô tả project hoặc bảng dữ liệu.');return;}
+  const ctx=parseInput(biz||'ecommerce bán hàng',tables||'orders users products',goal);
+  document.getElementById('empty-state-wrap').style.display='none';
+  document.getElementById('output-wrap').className='output visible';
+  const ippo=buildIPPO(ctx);
+  const ippoColors=['tag-i','tag-p','tag-o','tag-oc'];
+  const ippoLabels=['INPUT','PROCESS','OUTPUT','OUTCOME'];
+  const ippoTitles=['Dữ liệu đầu vào','Xử lý & phân tích','Kết quả tạo ra','Giá trị business'];
+  const ippoKeys=['input','process','output','outcome'];
+  document.getElementById('ippo-grid').innerHTML=ippoKeys.map((k,i)=>`<div class="ippo-card"><span class="ippo-tag ${ippoColors[i]}">${ippoLabels[i]}</span><h3>${ippoTitles[i]}</h3><ul>${ippo[k].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+  const kpi=buildKPI(ctx);
+  document.getElementById('kpi-tree').innerHTML=`<div class="kpi-root"><div class="kpi-root-box">${kpi.root}</div></div><div class="kpi-children">${kpi.children.map(c=>`<div><div class="kpi-child-box"><strong>${c.name}</strong><span>${c.sub}</span></div><div class="kpi-leaves">${c.leaves.map(l=>`<div class="kpi-leaf">${l}</div>`).join('')}</div></div>`).join('')}</div>`;
+  const qs=buildQuestions(ctx);
+  document.getElementById('q-grid').innerHTML=`<div class="q-card"><h3><i class="ti ti-building" style="font-size:14px;margin-right:4px"></i>Business questions</h3><ol>${qs.biz.map(q=>`<li>${q}</li>`).join('')}</ol></div><div class="q-card"><h3><i class="ti ti-microscope" style="font-size:14px;margin-right:4px"></i>Analysis questions</h3><ol>${qs.analysis.map(q=>`<li>${q}</li>`).join('')}</ol></div>`;
+  const pages=buildDashPages();
+  document.getElementById('dash-pages').innerHTML=pages.map(p=>`<div class="dash-page"><div class="dash-page-header" onclick="togglePage(this)"><div class="dash-page-num">${p.num}</div><h3>${p.name}</h3><i class="ti ti-chevron-down chevron"></i></div><div class="dash-page-body"><div class="dash-mini"><div class="dash-mini-label">Mục tiêu</div><p>${p.goal}</p></div><div class="dash-mini"><div class="dash-mini-label">KPI & chart</div><ul>${p.kpis.map(k=>`<li>${k}</li>`).join('')}</ul><div style="margin-top:6px">${p.charts.map(c=>`<span class="chart-pill">${c}</span>`).join('')}</div></div><div class="dash-mini"><div class="dash-mini-label">Câu hỏi phân tích</div><ul>${p.questions.map(q=>`<li>${q}</li>`).join('')}</ul></div></div></div>`).join('');
+  const wf=buildWorkflow();
+  document.getElementById('workflow').innerHTML=wf.map((s,i)=>`<div class="wf-step"><div class="wf-line"><div class="wf-dot ${s.color}">${s.step}</div>${i<wf.length-1?'<div class="wf-connector"></div>':''}</div><div class="wf-content"><h4>${s.label}</h4><p>${s.desc}</p></div></div>`).join('');
+  const insEx=buildInsightFW(ctx);
+  document.getElementById('insight-fw').innerHTML=`<div style="font-size:13px;color:var(--text2);margin-bottom:1rem">Áp dụng framework 5 bước cho mọi insight — ví dụ minh hoạ:</div><div class="insight-chain">${[['What happened','what'],['Where','where'],['Why (root cause)','why'],['Business impact','impact'],['Recommended action','action']].map(([label,key],i,arr)=>`<div class="insight-step"><span class="insight-step-label"><i class="ti ti-arrow-right" style="font-size:12px;margin-right:4px"></i>${label}</span><span class="insight-step-text">${insEx[key]}</span></div>${i<arr.length-1?'<div style="padding-left:1rem;font-size:11px;color:var(--text3);font-weight:500">↓</div>':''}`).join('')}</div>`;
+  const cases=buildCaseStudies(ctx);
+  document.getElementById('case-grid').innerHTML=cases.map(c=>`<div class="case-card"><span class="case-badge">${c.badge}</span><h3>${c.title}</h3><div class="case-section"><div class="case-section-label">Tình huống</div><p>${c.scenario}</p></div><div class="case-section"><div class="case-section-label">Cách tư duy phân tích</div><p>${c.thinking}</p></div><div class="case-section"><div class="insight-box"><p>${c.insight}</p></div></div><div style="margin-top:8px"><div class="action-box"><p>${c.action}</p></div></div></div>`).join('');
+  document.getElementById('output-wrap').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function togglePage(header){
+  const body=header.nextElementSibling;
+  const icon=header.querySelector('.chevron');
+  const open=body.style.display!=='none'&&body.style.display!=='';
+  if(open){body.style.display='none';icon.style.transform='rotate(-90deg)';}
+  else{body.style.display='grid';icon.style.transform='';}
+}
+</script>
+</body>
+</html>
